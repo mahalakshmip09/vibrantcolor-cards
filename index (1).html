@@ -1,0 +1,2400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shaadi Patrika — Bespoke Wedding Invitations & Luxury Cards</title>
+<meta name="description" content="India's most trusted luxury wedding invitation brand. Customized wedding cards, digital invites, acrylic cards, metallic finish invitations for every celebration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ivory: #FAF6F0;
+  --ivory-deep: #F2EBE0;
+  --gold: #C8973A;
+  --gold-light: #E8C97A;
+  --gold-pale: #F5E6C0;
+  --maroon: #6B1F2A;
+  --maroon-deep: #4A1219;
+  --champagne: #EDD9A3;
+  --green: #1B4332;
+  --green-light: #2D6A4F;
+  --muted-pink: #D4A5A5;
+  --blush: #F0DDD5;
+  --charcoal: #1C1C1E;
+  --text-body: #3D2B1F;
+  --text-muted: #8B7355;
+  --border: rgba(200,151,58,0.25);
+  --shadow-gold: 0 8px 40px rgba(200,151,58,0.15);
+  --shadow-card: 0 4px 30px rgba(0,0,0,0.08);
+  --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--ivory);
+  color: var(--text-body);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── ANNOUNCEMENT BAR ── */
+.announce-bar {
+  background: var(--maroon);
+  color: var(--champagne);
+  text-align: center;
+  padding: 10px 20px;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.announce-bar a { color: var(--gold-light); text-decoration: none; }
+
+/* ── HEADER ── */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(250,246,240,0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+header.scrolled { box-shadow: 0 2px 30px rgba(0,0,0,0.08); }
+
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 74px;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-decoration: none;
+}
+.logo-main {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: var(--maroon);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.logo-sub {
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+nav.main-nav { display: flex; gap: 0; }
+.nav-item { position: relative; }
+.nav-link {
+  display: block;
+  padding: 28px 16px;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--text-body);
+  text-decoration: none;
+  transition: var(--transition);
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 22px;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+.nav-link:hover { color: var(--maroon); }
+.nav-link:hover::after { transform: scaleX(1); }
+
+/* Mega Menu */
+.mega-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+  padding: 36px 40px;
+  min-width: 620px;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.nav-item:hover .mega-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+.mega-col h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--maroon);
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  letter-spacing: 0.04em;
+}
+.mega-col a {
+  display: block;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 5px 0;
+  transition: var(--transition);
+}
+.mega-col a:hover { color: var(--maroon); padding-left: 6px; }
+
+.header-actions { display: flex; align-items: center; gap: 16px; }
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-body);
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: var(--transition);
+  font-size: 1rem;
+}
+.icon-btn:hover { background: var(--gold-pale); color: var(--maroon); }
+
+.btn-whatsapp-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 100px;
+  padding: 10px 20px;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--transition);
+  font-family: 'Jost', sans-serif;
+}
+.btn-whatsapp-header:hover { background: var(--green-light); transform: translateY(-1px); }
+
+/* Mobile hamburger */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+.hamburger span { width: 24px; height: 1.5px; background: var(--text-body); transition: var(--transition); display: block; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 95vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(200,151,58,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 30%, rgba(107,31,42,0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 100px 80px 100px 120px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.hero-eyebrow span {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.6;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--maroon-deep);
+  margin-bottom: 10px;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+  font-weight: 300;
+}
+
+.hero-title-line2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.4rem, 4vw, 3.5rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--maroon);
+  line-height: 1.15;
+  margin-bottom: 28px;
+}
+
+.hero-subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 380px;
+  margin-bottom: 48px;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 60px; }
+
+.btn-primary {
+  background: var(--maroon);
+  color: var(--champagne);
+  border: none;
+  padding: 14px 32px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: var(--transition);
+  border-radius: 2px;
+}
+.btn-primary:hover { background: var(--maroon-deep); transform: translateY(-2px); box-shadow: var(--shadow-gold); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--maroon);
+  border: 1px solid var(--maroon);
+  padding: 13px 32px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: var(--transition);
+  border-radius: 2px;
+}
+.btn-outline:hover { background: var(--maroon); color: var(--champagne); transform: translateY(-2px); }
+
+.btn-gold {
+  background: var(--gold);
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: var(--transition);
+  border-radius: 2px;
+}
+.btn-gold:hover { background: var(--gold): transform: translateY(-2px); filter: brightness(0.9); }
+
+.hero-trust {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.trust-item { display: flex; flex-direction: column; }
+.trust-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: var(--maroon);
+  line-height: 1;
+}
+.trust-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.hero-visual {
+  position: relative;
+  overflow: hidden;
+  background: var(--ivory-deep);
+}
+
+.hero-card-stack {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Decorative invitation card mockups */
+.card-mockup {
+  position: absolute;
+  border-radius: 4px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  overflow: hidden;
+}
+.card-main {
+  width: 260px;
+  height: 340px;
+  background: linear-gradient(145deg, #FAF0E6 0%, #F5E6D0 50%, #EDD9A3 100%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-55%, -52%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(200,151,58,0.3);
+}
+.card-back1 {
+  width: 220px;
+  height: 290px;
+  background: linear-gradient(145deg, #6B1F2A, #4A1219);
+  top: 50%;
+  left: 50%;
+  transform: translate(-30%, -48%) rotate(6deg);
+  z-index: 2;
+}
+.card-back2 {
+  width: 200px;
+  height: 270px;
+  background: linear-gradient(145deg, #1B4332, #2D6A4F);
+  top: 50%;
+  left: 50%;
+  transform: translate(-75%, -55%) rotate(-8deg);
+  z-index: 2;
+}
+
+.card-inner-pattern {
+  width: 90%;
+  height: 90%;
+  border: 1px solid rgba(200,151,58,0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+}
+.card-lotus {
+  font-size: 2rem;
+  color: var(--gold);
+  line-height: 1;
+}
+.card-text-top {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.card-names {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--maroon-deep);
+  text-align: center;
+  line-height: 1.3;
+}
+.card-divider {
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+.card-date {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.8;
+}
+.card-mandala {
+  font-size: 1.4rem;
+  color: var(--gold);
+  opacity: 0.5;
+}
+
+.hero-badge {
+  position: absolute;
+  bottom: 60px;
+  right: 60px;
+  width: 110px;
+  height: 110px;
+  background: var(--maroon);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--champagne);
+  text-align: center;
+  z-index: 10;
+  box-shadow: 0 8px 30px rgba(107,31,42,0.3);
+  animation: rotateBadge 20s linear infinite;
+}
+.hero-badge-inner { position: absolute; }
+.hero-badge-text {
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  display: block;
+}
+.hero-badge-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  display: block;
+  line-height: 1;
+}
+
+/* ── DIVIDER ── */
+.divider-mandala {
+  text-align: center;
+  padding: 20px 0 10px;
+  position: relative;
+}
+.divider-mandala::before, .divider-mandala::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: calc(50% - 60px);
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+}
+.divider-mandala::before { left: 0; }
+.divider-mandala::after { right: 0; }
+.divider-mandala span { font-size: 1.5rem; color: var(--gold); display: inline-block; }
+
+/* ── SECTION COMMON ── */
+section { padding: 80px 32px; }
+.section-container { max-width: 1400px; margin: 0 auto; }
+.section-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 12px;
+  text-align: center;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 400;
+  color: var(--maroon-deep);
+  text-align: center;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+.section-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  max-width: 520px;
+  margin: 0 auto 56px;
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+/* ── MARQUEE ── */
+.marquee-section {
+  background: var(--maroon);
+  padding: 18px 0;
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  gap: 0;
+  animation: marqueeScroll 22s linear infinite;
+  white-space: nowrap;
+}
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 28px;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.marquee-dot { color: var(--gold); font-size: 1.2rem; }
+@keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── CATEGORIES ── */
+.categories-section { background: var(--ivory); }
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+  margin-top: 48px;
+}
+.cat-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 28px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  display: block;
+}
+.cat-card:hover {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-gold);
+  transform: translateY(-4px);
+  background: linear-gradient(145deg, #fffff8, #FFF8F0);
+}
+.cat-icon { font-size: 2rem; display: block; margin-bottom: 12px; }
+.cat-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--maroon-deep);
+  line-height: 1.3;
+}
+.cat-count {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-top: 4px;
+  display: block;
+}
+
+/* ── FEATURED / PRODUCT CARDS ── */
+.featured-section { background: var(--ivory-deep); }
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+.product-card {
+  background: white;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: var(--transition);
+  cursor: pointer;
+  border: 1px solid transparent;
+  text-decoration: none;
+  display: block;
+  position: relative;
+}
+.product-card:hover {
+  border-color: var(--border);
+  box-shadow: 0 12px 50px rgba(0,0,0,0.1);
+  transform: translateY(-6px);
+}
+.product-img-wrap {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: var(--ivory-deep);
+}
+.product-img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  position: relative;
+}
+.product-card:hover .product-img-placeholder { transform: scale(1.04); transition: transform 0.6s ease; }
+.product-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--maroon);
+  color: var(--champagne);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 2px;
+  z-index: 2;
+}
+.product-badge.gold-badge { background: var(--gold); }
+.product-wishlist {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: var(--transition);
+  z-index: 2;
+  border: none;
+}
+.product-card:hover .product-wishlist { opacity: 1; }
+.product-info { padding: 20px; }
+.product-tag {
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+.product-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--maroon-deep);
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.product-meta {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  letter-spacing: 0.04em;
+}
+.product-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.product-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--maroon);
+}
+.product-price-unit { font-size: 0.7rem; color: var(--text-muted); font-weight: 300; font-family: 'Jost', sans-serif; }
+.product-action {
+  background: var(--maroon);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: 'Jost', sans-serif;
+}
+.product-action:hover { background: var(--gold); }
+
+/* ── WHY CHOOSE US ── */
+.why-section {
+  background: var(--maroon-deep);
+  color: white;
+}
+.why-section .section-title { color: var(--champagne); }
+.why-section .section-subtitle { color: rgba(255,255,255,0.6); }
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 32px;
+  margin-top: 56px;
+}
+.why-card {
+  text-align: center;
+  padding: 36px 24px;
+  border: 1px solid rgba(200,151,58,0.2);
+  border-radius: 4px;
+  transition: var(--transition);
+}
+.why-card:hover {
+  border-color: var(--gold);
+  background: rgba(200,151,58,0.06);
+  transform: translateY(-4px);
+}
+.why-icon {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 18px;
+  color: var(--gold);
+}
+.why-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--champagne);
+  margin-bottom: 10px;
+}
+.why-desc {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.7;
+}
+
+/* ── COLLECTION HIGHLIGHT ── */
+.collection-highlight {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  min-height: 520px;
+  overflow: hidden;
+  margin: 80px 0 0;
+}
+.col-left {
+  background: var(--maroon);
+  padding: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.col-right {
+  background: var(--ivory-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8rem;
+  position: relative;
+  overflow: hidden;
+}
+.col-right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(200,151,58,0.12) 0%, transparent 70%);
+}
+.col-eyebrow {
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.col-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.6rem;
+  font-weight: 400;
+  color: var(--champagne);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.col-title em { font-style: italic; color: var(--gold); }
+.col-desc {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.8;
+  margin-bottom: 36px;
+  max-width: 340px;
+}
+.col-features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+.col-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.7);
+}
+.col-feature::before {
+  content: '✦';
+  color: var(--gold);
+  font-size: 0.7rem;
+  flex-shrink: 0;
+}
+
+/* ── PROCESS ── */
+.process-section { background: var(--ivory); }
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 56px;
+  position: relative;
+}
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 40px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+.process-step {
+  text-align: center;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+.step-number-wrap {
+  width: 80px;
+  height: 80px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  background: var(--ivory);
+  position: relative;
+}
+.step-number-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: var(--gold-pale);
+}
+.step-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--maroon);
+  position: relative;
+  z-index: 1;
+}
+.step-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--maroon-deep);
+  margin-bottom: 10px;
+}
+.step-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* ── TESTIMONIALS ── */
+.testimonials-section { background: var(--ivory-deep); overflow: hidden; }
+.testimonials-track {
+  display: flex;
+  gap: 24px;
+  animation: slideTestimonials 30s linear infinite;
+  width: max-content;
+  padding: 20px 0;
+}
+.testimonials-track:hover { animation-play-state: paused; }
+.testimonial-card {
+  width: 360px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 32px;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-card);
+}
+.t-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 16px; letter-spacing: 3px; }
+.t-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--text-body);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.t-author { display: flex; align-items: center; gap: 14px; }
+.t-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--gold-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  border: 2px solid var(--border);
+}
+.t-name {
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--maroon-deep);
+}
+.t-event {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+@keyframes slideTestimonials { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── GALLERY / INSTAGRAM ── */
+.gallery-section { background: var(--ivory); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: auto;
+  gap: 8px;
+  margin-top: 48px;
+}
+.gallery-item {
+  background: var(--ivory-deep);
+  border-radius: 3px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  transition: var(--transition);
+}
+.gallery-item:hover { opacity: 0.85; }
+.gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; font-size: 5rem; aspect-ratio: auto; }
+.gallery-item:nth-child(4) { grid-column: span 2; aspect-ratio: auto; }
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(107,31,42,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: var(--transition);
+  font-size: 1.5rem;
+  color: white;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+
+/* ── FAQ ── */
+.faq-section { background: var(--ivory-deep); }
+.faq-list { max-width: 800px; margin: 48px auto 0; }
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 22px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--maroon-deep);
+  text-align: left;
+  gap: 16px;
+}
+.faq-icon {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.9rem;
+  color: var(--gold);
+  transition: var(--transition);
+}
+.faq-item.open .faq-icon { background: var(--gold); color: white; transform: rotate(45deg); }
+.faq-a {
+  font-size: 0.87rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+}
+.faq-item.open .faq-a { max-height: 300px; padding-bottom: 20px; }
+
+/* ── TRUST BAR ── */
+.trust-bar {
+  background: var(--gold);
+  padding: 24px 32px;
+}
+.trust-bar-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.trust-badge-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--maroon-deep);
+}
+.trust-badge-icon { font-size: 1.5rem; }
+.trust-badge-text {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* ── CTA BANNER ── */
+.cta-banner {
+  background: linear-gradient(135deg, var(--maroon-deep) 0%, var(--maroon) 50%, #8B3040 100%);
+  padding: 100px 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-banner::before {
+  content: '❋';
+  position: absolute;
+  font-size: 30rem;
+  color: rgba(255,255,255,0.02);
+  top: -50%;
+  left: -10%;
+  line-height: 1;
+  pointer-events: none;
+}
+.cta-eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 20px;
+  display: block;
+}
+.cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 400;
+  color: var(--champagne);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+.cta-title em { font-style: italic; color: var(--gold-light); }
+.cta-subtitle {
+  color: rgba(255,255,255,0.6);
+  max-width: 480px;
+  margin: 0 auto 40px;
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+.cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--charcoal);
+  color: rgba(255,255,255,0.7);
+  padding: 80px 32px 0;
+}
+.footer-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.footer-brand {}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--champagne);
+  display: block;
+  margin-bottom: 16px;
+}
+.footer-desc {
+  font-size: 0.82rem;
+  line-height: 1.8;
+  margin-bottom: 24px;
+  color: rgba(255,255,255,0.5);
+}
+.footer-newsletter { display: flex; margin-bottom: 24px; }
+.footer-input {
+  flex: 1;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-right: none;
+  padding: 12px 16px;
+  font-size: 0.78rem;
+  color: white;
+  font-family: 'Jost', sans-serif;
+  outline: none;
+}
+.footer-input::placeholder { color: rgba(255,255,255,0.3); }
+.footer-sub-btn {
+  background: var(--gold);
+  border: none;
+  padding: 12px 20px;
+  color: white;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Jost', sans-serif;
+  transition: var(--transition);
+}
+.footer-sub-btn:hover { background: var(--gold-light); }
+.footer-social { display: flex; gap: 12px; }
+.social-link {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: var(--transition);
+}
+.social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+.footer-col h5 {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+.footer-col a {
+  display: block;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.45);
+  text-decoration: none;
+  padding: 5px 0;
+  transition: var(--transition);
+}
+.footer-col a:hover { color: var(--gold); }
+
+.footer-bottom {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.3);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ── FLOATING WA ── */
+.float-wa {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 60px;
+  height: 60px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  cursor: pointer;
+  z-index: 999;
+  transition: var(--transition);
+  text-decoration: none;
+  animation: pulse 2.5s ease-in-out infinite;
+}
+.float-wa:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.5); }
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4), 0 0 0 0 rgba(37,211,102,0.3); }
+  50% { box-shadow: 0 4px 20px rgba(37,211,102,0.4), 0 0 0 14px rgba(37,211,102,0); }
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ── MOBILE MENU ── */
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  background: var(--ivory);
+  z-index: 2000;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  padding: 80px 40px 40px;
+  overflow-y: auto;
+}
+.mobile-nav.open { transform: translateX(0); }
+.mobile-nav-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-body);
+}
+.mobile-nav a {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--maroon-deep);
+  text-decoration: none;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+.mobile-nav a:hover { color: var(--gold); padding-left: 8px; }
+
+/* ── COLLECTIONS SHOWCASE ── */
+.collections-feature {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-rows: 280px 280px;
+  gap: 12px;
+  margin-top: 48px;
+}
+.cf-item {
+  background: var(--ivory-deep);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  padding: 24px;
+  text-decoration: none;
+}
+.cf-item:first-child { grid-row: span 2; }
+.cf-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 6rem;
+  opacity: 0.3;
+  transition: var(--transition);
+}
+.cf-item:hover .cf-bg { opacity: 0.5; transform: scale(1.05); }
+.cf-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(74,18,25,0.7) 0%, transparent 60%);
+  transition: var(--transition);
+}
+.cf-item:hover .cf-overlay { background: linear-gradient(to top, rgba(74,18,25,0.85) 0%, transparent 70%); }
+.cf-content { position: relative; z-index: 1; }
+.cf-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+.cf-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: white;
+  line-height: 1.2;
+}
+.cf-item:first-child .cf-title { font-size: 1.8rem; }
+
+/* DIGITAL INVITES */
+.digital-section {
+  background: var(--green);
+  color: white;
+  padding: 80px 32px;
+}
+.digital-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.digital-content .section-label { color: var(--gold); text-align: left; }
+.digital-content .section-title { color: white; text-align: left; margin-bottom: 16px; }
+.digital-content .section-subtitle { color: rgba(255,255,255,0.6); text-align: left; margin: 0 0 32px; }
+.digital-features { display: flex; flex-direction: column; gap: 16px; margin-bottom: 36px; }
+.digital-feat {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.digital-feat-icon {
+  width: 44px;
+  height: 44px;
+  background: rgba(200,151,58,0.15);
+  border: 1px solid rgba(200,151,58,0.3);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.digital-feat-text h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: white;
+  margin-bottom: 4px;
+}
+.digital-feat-text p { font-size: 0.8rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+.digital-mockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10rem;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  aspect-ratio: 1;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(200,151,58,0.2);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes rotateBadge { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes floatCard { 0%, 100% { transform: translate(-55%, -52%) translateY(0); } 50% { transform: translate(-55%, -52%) translateY(-12px); } }
+.card-main { animation: floatCard 6s ease-in-out infinite; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-visual { display: none; }
+  .hero-content { padding: 100px 48px 80px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .digital-inner { grid-template-columns: 1fr; gap: 40px; }
+  .digital-mockup { aspect-ratio: 16/9; font-size: 5rem; }
+  .collections-feature { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .cf-item:first-child { grid-column: span 2; grid-row: span 1; }
+  .process-steps { grid-template-columns: 1fr 1fr; }
+  .process-steps::before { display: none; }
+  .collection-highlight { grid-template-columns: 1fr; }
+  .col-left { padding: 60px 48px; }
+}
+
+@media (max-width: 768px) {
+  nav.main-nav, .header-actions .btn-whatsapp-header { display: none; }
+  .hamburger { display: flex; }
+  .header-inner { padding: 0 20px; }
+  .hero-content { padding: 80px 24px 60px; }
+  .hero-ctas { flex-direction: column; }
+  section { padding: 60px 20px; }
+  .categories-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .products-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+  .gallery-item:nth-child(1) { grid-column: span 1; grid-row: span 1; }
+  .gallery-item:nth-child(4) { grid-column: span 1; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .collections-feature { grid-template-columns: 1fr; }
+  .cf-item:first-child { grid-column: span 1; }
+  .process-steps { grid-template-columns: 1fr 1fr; }
+  .trust-bar-inner { gap: 16px; }
+  .col-left { padding: 48px 24px; }
+  .header-actions { gap: 8px; }
+  .float-wa { bottom: 20px; right: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Announcement Bar -->
+<div class="announce-bar">
+  ✦ Free shipping on orders above ₹2,000 &nbsp;|&nbsp; <a href="#">Bulk Order Discounts Available</a> &nbsp;|&nbsp; ✦ Trusted by 10,000+ Happy Families
+</div>
+
+<!-- Header -->
+<header id="site-header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <span class="logo-main">Shaadi Patrika</span>
+      <span class="logo-sub">Bespoke Invitation Studio</span>
+    </a>
+
+    <nav class="main-nav">
+      <div class="nav-item">
+        <a href="#" class="nav-link">Wedding Cards</a>
+        <div class="mega-menu">
+          <div class="mega-col">
+            <h4>By Religion</h4>
+            <a href="#">Hindu Wedding Cards</a>
+            <a href="#">Muslim Wedding Cards</a>
+            <a href="#">Christian Wedding Cards</a>
+            <a href="#">Sikh Wedding Cards</a>
+          </div>
+          <div class="mega-col">
+            <h4>By Material</h4>
+            <a href="#">Acrylic Cards</a>
+            <a href="#">Metallic Cards</a>
+            <a href="#">Scroll Cards</a>
+            <a href="#">Premium Rigid Box</a>
+            <a href="#">Padded Cards</a>
+          </div>
+          <div class="mega-col">
+            <h4>By Budget</h4>
+            <a href="#">Budget Cards (Below ₹30)</a>
+            <a href="#">Mid-range ₹30–₹80</a>
+            <a href="#">Luxury ₹80+</a>
+            <a href="#">✨ New Arrivals</a>
+            <a href="#">🔥 Best Sellers</a>
+          </div>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="nav-link">All Invitations</a>
+        <div class="mega-menu">
+          <div class="mega-col">
+            <h4>Celebrations</h4>
+            <a href="#">Baby Shower (Valaikappu)</a>
+            <a href="#">Birthday Invitations</a>
+            <a href="#">House Warming Cards</a>
+            <a href="#">Ear Piercing Cards</a>
+          </div>
+          <div class="mega-col">
+            <h4>Milestones</h4>
+            <a href="#">Puberty Function Cards</a>
+            <a href="#">Arangetram Cards</a>
+            <a href="#">Holy Communion</a>
+            <a href="#">Retirement Ceremony</a>
+          </div>
+          <div class="mega-col">
+            <h4>Digital</h4>
+            <a href="#">Video Invitations</a>
+            <a href="#">WhatsApp Invites</a>
+            <a href="#">Motion Cards</a>
+            <a href="#">E-Invitations</a>
+          </div>
+        </div>
+      </div>
+      <a href="#" class="nav-link">Custom Design</a>
+      <a href="#" class="nav-link">Collections</a>
+      <a href="#" class="nav-link">About</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" title="Search">🔍</button>
+      <button class="icon-btn" title="Wishlist">🤍</button>
+      <button class="icon-btn" title="Cart">🛍️ <span style="font-size:0.6rem;font-weight:600;color:var(--maroon)">0</span></button>
+      <a href="https://wa.me/919999999999" class="btn-whatsapp-header" target="_blank">
+        <span>💬</span> WhatsApp Us
+      </a>
+      <div class="hamburger" id="hamburgerBtn">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+  <a href="#">Wedding Cards</a>
+  <a href="#">All Invitations</a>
+  <a href="#">Custom Design</a>
+  <a href="#">Collections</a>
+  <a href="#">About Us</a>
+  <a href="#">Contact</a>
+  <br>
+  <a href="https://wa.me/919999999999" style="color:var(--green);border:none;font-size:1.1rem;">💬 WhatsApp Us</a>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section style="padding:0;overflow:hidden;">
+  <div class="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span>Bespoke Indian Invitation Studio</span>
+      </div>
+      <h1 class="hero-title">Crafted for Life's<br><em>Most Beautiful</em></h1>
+      <p class="hero-title-line2">Celebrations</p>
+      <p class="hero-subtitle">From timeless traditional designs to modern luxury finishes — every card tells your unique story with elegance, warmth, and artistry.</p>
+      <div class="hero-ctas">
+        <a href="#" class="btn-primary">Shop Invitations →</a>
+        <a href="#" class="btn-outline">✦ Customize Your Card</a>
+        <a href="https://wa.me/919999999999" class="btn-gold" target="_blank">💬 WhatsApp Us</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item">
+          <span class="trust-number">10,000+</span>
+          <span class="trust-label">Happy Families</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-number">8+</span>
+          <span class="trust-label">Years of Trust</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-number">500+</span>
+          <span class="trust-label">Unique Designs</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-stack">
+        <div class="card-mockup card-back2"></div>
+        <div class="card-mockup card-back1"></div>
+        <div class="card-mockup card-main">
+          <div class="card-inner-pattern">
+            <span class="card-mandala">✾</span>
+            <span class="card-text-top">With Blessings of God</span>
+            <div class="card-divider"></div>
+            <div class="card-lotus">🪷</div>
+            <div class="card-names">Arjun & Priya<br>Weds</div>
+            <div class="card-divider"></div>
+            <div class="card-date">Saturday, 24th January 2026<br>7:00 PM Onwards<br>Chennai, Tamil Nadu</div>
+            <span class="card-mandala">✾</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-badge">
+        <div class="hero-badge-inner">
+          <span class="hero-badge-text">Since</span>
+          <span class="hero-badge-num">2016</span>
+          <span class="hero-badge-text">Trusted</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <!-- Duplicated for seamless loop -->
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Wedding Invitations</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Baby Shower Cards</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Acrylic Invites</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Metallic Finish Cards</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Digital Invitations</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Scroll Cards</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Premium Rigid Box</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Birthday Cards</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> House Warming Cards</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Custom Design Service</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Wedding Invitations</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Baby Shower Cards</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Acrylic Invites</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Metallic Finish Cards</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Digital Invitations</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Scroll Cards</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Premium Rigid Box</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Birthday Cards</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> House Warming Cards</span>
+    <span class="marquee-item"><span class="marquee-dot">✦</span> Custom Design Service</span>
+  </div>
+</div>
+
+<!-- ══════════ SHOP BY CATEGORY ══════════ -->
+<section class="categories-section">
+  <div class="section-container">
+    <span class="section-label reveal">Browse Our Collections</span>
+    <h2 class="section-title reveal reveal-delay-1">Shop by <em>Category</em></h2>
+    <p class="section-subtitle reveal reveal-delay-2">Every celebration deserves a card as special as the moment itself</p>
+    <div class="categories-grid">
+      <a href="#" class="cat-card reveal">
+        <span class="cat-icon">💒</span>
+        <span class="cat-name">Hindu Wedding</span>
+        <span class="cat-count">120+ designs</span>
+      </a>
+      <a href="#" class="cat-card reveal reveal-delay-1">
+        <span class="cat-icon">🌙</span>
+        <span class="cat-name">Muslim Wedding</span>
+        <span class="cat-count">80+ designs</span>
+      </a>
+      <a href="#" class="cat-card reveal reveal-delay-2">
+        <span class="cat-icon">✝️</span>
+        <span class="cat-name">Christian Wedding</span>
+        <span class="cat-count">60+ designs</span>
+      </a>
+      <a href="#" class="cat-card reveal reveal-delay-3">
+        <span class="cat-icon">👶</span>
+        <span class="cat-name">Baby Shower</span>
+        <span class="cat-count">45+ designs</span>
+      </a>
+      <a href="#" class="cat-card reveal">
+        <span class="cat-icon">🎂</span>
+        <span class="cat-name">Birthday Cards</span>
+        <span class="cat-count">70+ designs</span>
+      </a>
+      <a href="#" class="cat-card reveal reveal-delay-1">
+        <span class="cat-icon">🏠</span>
+        <span class="cat-name">House Warming</span>
+        <span class="cat-count">35+ designs</span>
+      </a>
+      <a href="#" class="cat-card reveal reveal-delay-2">
+        <span class="cat-icon">💫</span>
+        <span class="cat-name">Ear Piercing</span>
+        <span class="cat-count">30+ designs</span>
+      </a>
+      <a href="#" class="cat-card reveal reveal-delay-3">
+        <span class="cat-icon">🌸</span>
+        <span class="cat-name">Puberty Function</span>
+        <span class="cat-count">25+ designs</span>
+      </a>
+      <a href="#" class="cat-card reveal">
+        <span class="cat-icon">📜</span>
+        <span class="cat-name">Scroll Cards</span>
+        <span class="cat-count">40+ designs</span>
+      </a>
+      <a href="#" class="cat-card reveal reveal-delay-1">
+        <span class="cat-icon">💎</span>
+        <span class="cat-name">Acrylic Cards</span>
+        <span class="cat-count">28+ designs</span>
+      </a>
+      <a href="#" class="cat-card reveal reveal-delay-2">
+        <span class="cat-icon">✨</span>
+        <span class="cat-name">Metallic Cards</span>
+        <span class="cat-count">38+ designs</span>
+      </a>
+      <a href="#" class="cat-card reveal reveal-delay-3">
+        <span class="cat-icon">📱</span>
+        <span class="cat-name">Digital Invites</span>
+        <span class="cat-count">50+ designs</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FEATURED WEDDING COLLECTIONS ══════════ -->
+<section class="featured-section">
+  <div class="section-container">
+    <span class="section-label reveal">Handpicked for You</span>
+    <h2 class="section-title reveal reveal-delay-1">Best Selling <em>Wedding Cards</em></h2>
+    <p class="section-subtitle reveal reveal-delay-2">Designs that capture the magic of your most cherished moments</p>
+    <div class="products-grid">
+
+      <a href="#" class="product-card reveal">
+        <div class="product-img-wrap">
+          <div class="product-img-placeholder" style="background:linear-gradient(135deg,#FAF0E6,#EDD9A3);">🪷</div>
+          <span class="product-badge">Best Seller</span>
+          <button class="product-wishlist">🤍</button>
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Hindu Wedding</span>
+          <h3 class="product-name">Lotus Elegance — Double Side Print</h3>
+          <p class="product-meta">Matte Ivory · 5×7 inch · Landscape</p>
+          <div class="product-price-row">
+            <span class="product-price">₹22 <span class="product-price-unit">/card</span></span>
+            <button class="product-action" onclick="event.preventDefault()">Enquire</button>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="product-card reveal reveal-delay-1">
+        <div class="product-img-wrap">
+          <div class="product-img-placeholder" style="background:linear-gradient(135deg,#6B1F2A,#4A1219);">💍</div>
+          <span class="product-badge gold-badge">New</span>
+          <button class="product-wishlist">🤍</button>
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Premium Collection</span>
+          <h3 class="product-name">Crimson Heritage — Foil Embossed</h3>
+          <p class="product-meta">Textured Paper · 6×8 inch · Portrait</p>
+          <div class="product-price-row">
+            <span class="product-price">₹68 <span class="product-price-unit">/card</span></span>
+            <button class="product-action" onclick="event.preventDefault()">Enquire</button>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="product-card reveal reveal-delay-2">
+        <div class="product-img-wrap">
+          <div class="product-img-placeholder" style="background:linear-gradient(135deg,#1B4332,#2D6A4F);">🌿</div>
+          <span class="product-badge">Trending</span>
+          <button class="product-wishlist">🤍</button>
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Muslim Wedding</span>
+          <h3 class="product-name">Royal Green — UV Spot Finish</h3>
+          <p class="product-meta">Glossy Art Board · 5×7 inch · Portrait</p>
+          <div class="product-price-row">
+            <span class="product-price">₹35 <span class="product-price-unit">/card</span></span>
+            <button class="product-action" onclick="event.preventDefault()">Enquire</button>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="product-card reveal reveal-delay-3">
+        <div class="product-img-wrap">
+          <div class="product-img-placeholder" style="background:linear-gradient(135deg,#C8973A,#E8C97A);">⭐</div>
+          <button class="product-wishlist">🤍</button>
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Metallic Finish</span>
+          <h3 class="product-name">Golden Splendour — Mirror Foil</h3>
+          <p class="product-meta">Metallic Board · 5×7 inch · Landscape</p>
+          <div class="product-price-row">
+            <span class="product-price">₹55 <span class="product-price-unit">/card</span></span>
+            <button class="product-action" onclick="event.preventDefault()">Enquire</button>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="product-card reveal">
+        <div class="product-img-wrap">
+          <div class="product-img-placeholder" style="background:linear-gradient(135deg,#F0DDD5,#D4A5A5);">💮</div>
+          <span class="product-badge">Popular</span>
+          <button class="product-wishlist">🤍</button>
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Christian Wedding</span>
+          <h3 class="product-name">Ivory Grace — Soft Touch Laminate</h3>
+          <p class="product-meta">Soft Touch · 5×7 inch · Portrait</p>
+          <div class="product-price-row">
+            <span class="product-price">₹28 <span class="product-price-unit">/card</span></span>
+            <button class="product-action" onclick="event.preventDefault()">Enquire</button>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="product-card reveal reveal-delay-1">
+        <div class="product-img-wrap">
+          <div class="product-img-placeholder" style="background:linear-gradient(135deg,#2C1810,#5C3010);">📜</div>
+          <span class="product-badge gold-badge">Luxury</span>
+          <button class="product-wishlist">🤍</button>
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Scroll Card</span>
+          <h3 class="product-name">Royal Scroll — Hand-tied with Ribbon</h3>
+          <p class="product-meta">Parchment Paper · Roll format · Deluxe</p>
+          <div class="product-price-row">
+            <span class="product-price">₹95 <span class="product-price-unit">/card</span></span>
+            <button class="product-action" onclick="event.preventDefault()">Enquire</button>
+          </div>
+        </div>
+      </a>
+
+    </div>
+    <div style="text-align:center;margin-top:48px;">
+      <a href="#" class="btn-outline">View All Wedding Cards →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WHY CHOOSE US ══════════ -->
+<section class="why-section">
+  <div class="section-container">
+    <span class="section-label reveal" style="color:var(--gold)">Why Shaadi Patrika</span>
+    <h2 class="section-title reveal reveal-delay-1" style="color:var(--champagne)">The <em>Promise</em> We Keep</h2>
+    <p class="section-subtitle reveal reveal-delay-2" style="color:rgba(255,255,255,0.55)">Over 8 years of creating memories that last a lifetime</p>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="why-icon">🎨</span>
+        <h3 class="why-title">Premium Quality Print</h3>
+        <p class="why-desc">Offset and digital printing on premium art boards, textured papers, and specialty materials. Vivid colors that last.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <span class="why-icon">✏️</span>
+        <h3 class="why-title">Fully Customized</h3>
+        <p class="why-desc">Every card personalized with your names, date, venue, photos, and theme. Nothing generic — always bespoke.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <span class="why-icon">🚀</span>
+        <h3 class="why-title">Fast Delivery</h3>
+        <p class="why-desc">Express printing and doorstep delivery across India. Digital previews within 24 hours of order confirmation.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <span class="why-icon">💬</span>
+        <h3 class="why-title">WhatsApp Support</h3>
+        <p class="why-desc">Dedicated design team available on WhatsApp. Real-time updates, revisions, and instant consultation.</p>
+      </div>
+      <div class="why-card reveal">
+        <span class="why-icon">💰</span>
+        <h3 class="why-title">Best Price Guarantee</h3>
+        <p class="why-desc">Luxury quality at honest pricing. Budget cards from ₹10 to premium boxes at ₹500+. Every range covered.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <span class="why-icon">🏆</span>
+        <h3 class="why-title">Trusted Brand</h3>
+        <p class="why-desc">10,000+ families served across Tamil Nadu and beyond. Rated 4.9/5 by our customers across all platforms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust Bar -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-badge-item">
+      <span class="trust-badge-icon">🛡️</span>
+      <span class="trust-badge-text">100% Satisfaction Guaranteed</span>
+    </div>
+    <div class="trust-badge-item">
+      <span class="trust-badge-icon">🔒</span>
+      <span class="trust-badge-text">Secure Payment</span>
+    </div>
+    <div class="trust-badge-item">
+      <span class="trust-badge-icon">🚚</span>
+      <span class="trust-badge-text">Pan-India Delivery</span>
+    </div>
+    <div class="trust-badge-item">
+      <span class="trust-badge-icon">🔄</span>
+      <span class="trust-badge-text">Free Revisions</span>
+    </div>
+    <div class="trust-badge-item">
+      <span class="trust-badge-icon">⭐</span>
+      <span class="trust-badge-text">4.9 / 5 Rated</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ COLLECTION HIGHLIGHTS ══════════ -->
+<section style="padding:80px 32px;background:var(--ivory);">
+  <div class="section-container">
+    <span class="section-label reveal">Explore Our World</span>
+    <h2 class="section-title reveal reveal-delay-1">Curated <em>Collections</em></h2>
+    <div class="collections-feature reveal reveal-delay-2">
+      <a href="#" class="cf-item" style="background:var(--maroon-deep);">
+        <div class="cf-bg">🪷</div>
+        <div class="cf-overlay"></div>
+        <div class="cf-content">
+          <span class="cf-label">Signature</span>
+          <h3 class="cf-title">Traditional Hindu Wedding Collection</h3>
+        </div>
+      </a>
+      <a href="#" class="cf-item" style="background:var(--green);">
+        <div class="cf-bg">🌙</div>
+        <div class="cf-overlay"></div>
+        <div class="cf-content">
+          <span class="cf-label">Premium</span>
+          <h3 class="cf-title">Metallic & Foil Finish</h3>
+        </div>
+      </a>
+      <a href="#" class="cf-item" style="background:#2C1810;">
+        <div class="cf-bg">💎</div>
+        <div class="cf-overlay"></div>
+        <div class="cf-content">
+          <span class="cf-label">Luxury</span>
+          <h3 class="cf-title">Acrylic & Transparent Cards</h3>
+        </div>
+      </a>
+      <a href="#" class="cf-item" style="background:#1A1A2E;">
+        <div class="cf-bg">📜</div>
+        <div class="cf-overlay"></div>
+        <div class="cf-content">
+          <span class="cf-label">Elegant</span>
+          <h3 class="cf-title">Royal Scroll Invitations</h3>
+        </div>
+      </a>
+      <a href="#" class="cf-item" style="background:#3D1515;">
+        <div class="cf-bg">✨</div>
+        <div class="cf-overlay"></div>
+        <div class="cf-content">
+          <span class="cf-label">Trending</span>
+          <h3 class="cf-title">Box & Padded Invitations</h3>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ COLLECTION HIGHLIGHT - PREMIUM ══════════ -->
+<div class="collection-highlight">
+  <div class="col-left reveal">
+    <p class="col-eyebrow">✦ Premium Collection</p>
+    <h2 class="col-title">Where Tradition<br>Meets <em>Luxury</em></h2>
+    <p class="col-desc">Our premium collection features handcrafted designs on imported art boards with gold foil, UV spot, embossing, and debossing techniques that make every card a keepsake.</p>
+    <div class="col-features">
+      <span class="col-feature">Hot Foil Stamping — Gold, Silver & Rose Gold</span>
+      <span class="col-feature">UV Spot Gloss & Soft-Touch Matte Laminate</span>
+      <span class="col-feature">Embossing & Debossing Textures</span>
+      <span class="col-feature">Imported Textured & Pearl Paper Stocks</span>
+      <span class="col-feature">Fabric, Velvet & Leather Box Options</span>
+    </div>
+    <a href="#" class="btn-gold">Explore Premium →</a>
+  </div>
+  <div class="col-right">
+    <span style="position:relative;z-index:1;font-size:10rem;">👑</span>
+  </div>
+</div>
+
+<!-- ══════════ HOW IT WORKS ══════════ -->
+<section class="process-section">
+  <div class="section-container">
+    <span class="section-label reveal">Simple & Seamless</span>
+    <h2 class="section-title reveal reveal-delay-1">Your Card in <em>4 Easy Steps</em></h2>
+    <p class="section-subtitle reveal reveal-delay-2">From selection to delivery — we make it effortless</p>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="step-number-wrap">
+          <span class="step-num">01</span>
+        </div>
+        <h3 class="step-title">Choose a Design</h3>
+        <p class="step-desc">Browse 500+ designs by category, religion, material, or budget. Save favorites and share with family.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-number-wrap">
+          <span class="step-num">02</span>
+        </div>
+        <h3 class="step-title">Share Details</h3>
+        <p class="step-desc">Send us your event details via WhatsApp or our form. Names, date, venue, and any special content.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-number-wrap">
+          <span class="step-num">03</span>
+        </div>
+        <h3 class="step-title">Preview & Approve</h3>
+        <p class="step-desc">Receive a digital proof within 24 hours. Request unlimited revisions until it's perfect.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-number-wrap">
+          <span class="step-num">04</span>
+        </div>
+        <h3 class="step-title">Deliver to Door</h3>
+        <p class="step-desc">Premium printed cards packed carefully and delivered to your doorstep across India in 3–7 days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ DIGITAL INVITES ══════════ -->
+<section class="digital-section">
+  <div class="digital-inner">
+    <div class="digital-content">
+      <span class="section-label" style="text-align:left;">New Age Invitations</span>
+      <h2 class="section-title" style="text-align:left;color:white;">Digital & Video<br><em style="color:var(--gold)">Invitations</em></h2>
+      <p class="section-subtitle" style="text-align:left;">Share your celebration with the world instantly. Beautifully animated, fully customized digital invitations for WhatsApp, Instagram, and email.</p>
+      <div class="digital-features">
+        <div class="digital-feat">
+          <div class="digital-feat-icon">🎬</div>
+          <div class="digital-feat-text">
+            <h4>Motion Video Invites</h4>
+            <p>Cinematic animated invitations with your photos, music, and event details. Perfect for WhatsApp and social sharing.</p>
+          </div>
+        </div>
+        <div class="digital-feat">
+          <div class="digital-feat-icon">📱</div>
+          <div class="digital-feat-text">
+            <h4>WhatsApp-Ready Cards</h4>
+            <p>High-quality static digital cards optimized for WhatsApp sharing with crystal-clear resolution.</p>
+          </div>
+        </div>
+        <div class="digital-feat">
+          <div class="digital-feat-icon">🌐</div>
+          <div class="digital-feat-text">
+            <h4>Micro-Wedding Websites</h4>
+            <p>A beautiful personal webpage with RSVP, event schedule, map, and photo gallery for your guests.</p>
+          </div>
+        </div>
+      </div>
+      <a href="#" class="btn-gold">Explore Digital Invites →</a>
+    </div>
+    <div class="digital-mockup reveal">
+      📱
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TESTIMONIALS ══════════ -->
+<section class="testimonials-section">
+  <div class="section-container" style="overflow:hidden;">
+    <span class="section-label reveal">Love Stories</span>
+    <h2 class="section-title reveal reveal-delay-1">What Our <em>Families</em> Say</h2>
+    <p class="section-subtitle reveal reveal-delay-2">10,000+ happy couples and families trust Shaadi Patrika</p>
+  </div>
+  <div style="overflow:hidden;padding:20px 0 10px;">
+    <div class="testimonials-track">
+      <!-- Set 1 -->
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"The cards were absolutely stunning! We chose the Crimson Heritage foil design and our guests couldn't stop complimenting them. Delivered 5 days before our wedding."</p>
+        <div class="t-author">
+          <div class="t-avatar">🌸</div>
+          <div>
+            <div class="t-name">Priya Venkataraman</div>
+            <div class="t-event">Hindu Wedding · Chennai</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"We ordered 500 cards for our daughter's wedding. The quality exceeded our expectations. The team was incredibly patient with all our last-minute changes."</p>
+        <div class="t-author">
+          <div class="t-avatar">👨</div>
+          <div>
+            <div class="t-name">Mohammed Faizal</div>
+            <div class="t-event">Muslim Wedding · Madurai</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"The baby shower cards were so beautiful and elegant. Everyone asked where we got them from. The pastel floral design was exactly what I wanted!"</p>
+        <div class="t-author">
+          <div class="t-avatar">🌷</div>
+          <div>
+            <div class="t-name">Anitha Krishnaswamy</div>
+            <div class="t-event">Baby Shower · Coimbatore</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Ordered acrylic wedding cards for our reception. The transparency and gold foiling looked absolutely royal. Best decision we made for our wedding stationery!"</p>
+        <div class="t-author">
+          <div class="t-avatar">💎</div>
+          <div>
+            <div class="t-name">Deepa & Karthik</div>
+            <div class="t-event">Acrylic Invite · Tirunelveli</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"We needed 300 cards in just 4 days. Shaadi Patrika pulled it off perfectly. The digital proof arrived in hours and the cards were dispatched the next morning!"</p>
+        <div class="t-author">
+          <div class="t-avatar">🎊</div>
+          <div>
+            <div class="t-name">Samuel & Reena</div>
+            <div class="t-event">Christian Wedding · Nagercoil</div>
+          </div>
+        </div>
+      </div>
+      <!-- Set 2 (duplicate for loop) -->
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"The cards were absolutely stunning! We chose the Crimson Heritage foil design and our guests couldn't stop complimenting them. Delivered 5 days before our wedding."</p>
+        <div class="t-author">
+          <div class="t-avatar">🌸</div>
+          <div>
+            <div class="t-name">Priya Venkataraman</div>
+            <div class="t-event">Hindu Wedding · Chennai</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"We ordered 500 cards for our daughter's wedding. The quality exceeded our expectations. The team was incredibly patient with all our last-minute changes."</p>
+        <div class="t-author">
+          <div class="t-avatar">👨</div>
+          <div>
+            <div class="t-name">Mohammed Faizal</div>
+            <div class="t-event">Muslim Wedding · Madurai</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"The baby shower cards were so beautiful and elegant. Everyone asked where we got them from. The pastel floral design was exactly what I wanted!"</p>
+        <div class="t-author">
+          <div class="t-avatar">🌷</div>
+          <div>
+            <div class="t-name">Anitha Krishnaswamy</div>
+            <div class="t-event">Baby Shower · Coimbatore</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Ordered acrylic wedding cards for our reception. The transparency and gold foiling looked absolutely royal. Best decision we made for our wedding stationery!"</p>
+        <div class="t-author">
+          <div class="t-avatar">💎</div>
+          <div>
+            <div class="t-name">Deepa & Karthik</div>
+            <div class="t-event">Acrylic Invite · Tirunelveli</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"We needed 300 cards in just 4 days. Shaadi Patrika pulled it off perfectly. The digital proof arrived in hours and the cards were dispatched the next morning!"</p>
+        <div class="t-author">
+          <div class="t-avatar">🎊</div>
+          <div>
+            <div class="t-name">Samuel & Reena</div>
+            <div class="t-event">Christian Wedding · Nagercoil</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ GALLERY ══════════ -->
+<section class="gallery-section">
+  <div class="section-container">
+    <span class="section-label reveal">@ShaadiPatrika</span>
+    <h2 class="section-title reveal reveal-delay-1">Real <em>Moments</em>, Real Cards</h2>
+    <p class="section-subtitle reveal reveal-delay-2">Follow our Instagram for daily design inspiration and customer stories</p>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item" style="background:linear-gradient(135deg,#FAF0E6,#EDD9A3);">🪷<div class="gallery-overlay">❤️</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#6B1F2A,#8B3040);">💍<div class="gallery-overlay">❤️</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#1B4332,#2D6A4F);">🌿<div class="gallery-overlay">❤️</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#C8973A,#E8C97A);">⭐<div class="gallery-overlay">❤️</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#F0DDD5,#D4A5A5);">🌸<div class="gallery-overlay">❤️</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#2C1810,#5C3010);">📜<div class="gallery-overlay">❤️</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#1A1A2E,#3B3B6B);">💎<div class="gallery-overlay">❤️</div></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#3D2B1F,#6B4F2F);">🕯️<div class="gallery-overlay">❤️</div></div>
+    </div>
+    <div style="text-align:center;margin-top:32px;">
+      <a href="#" class="btn-outline">Follow on Instagram →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FAQ ══════════ -->
+<section class="faq-section">
+  <div class="section-container">
+    <span class="section-label reveal">Have Questions?</span>
+    <h2 class="section-title reveal reveal-delay-1">Frequently Asked <em>Questions</em></h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">
+          What is the minimum order quantity for wedding cards?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Our minimum order quantity is 50 cards for standard designs. For premium and luxury collections, MOQ starts at 25 cards. Digital invitations have no minimum quantity.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          How long does printing and delivery take?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Standard delivery is 5–7 working days after final proof approval. Express delivery in 2–3 days is available at additional cost. Digital invitations are delivered within 24–48 hours.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          Can I customize the design completely?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Yes! Every card is fully customized with your names, event details, photos, and preferred color scheme. We also offer complete custom design service where we create a unique design from scratch just for you.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          Do you ship across India?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Yes, we deliver to all states across India. Free shipping is available on orders above ₹2,000. We also have showrooms in Tamil Nadu for local pickup.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          How many design revisions are allowed?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">We offer unlimited revisions until you're completely satisfied with the digital proof. We believe in getting it perfect before sending to print.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">
+          What printing finishes are available?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">We offer matte laminate, gloss laminate, soft-touch matte, UV spot, hot foil stamping (gold, silver, rose gold), embossing, debossing, and aqueous coating finishes.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA BANNER ══════════ -->
+<section class="cta-banner">
+  <span class="cta-eyebrow">✦ Start Your Journey</span>
+  <h2 class="cta-title">Your Perfect Card is<br><em>One Click Away</em></h2>
+  <p class="cta-subtitle">Let our design team craft an invitation as beautiful and unique as the celebration you've planned. Talk to us today — it's free.</p>
+  <div class="cta-actions">
+    <a href="#" class="btn-primary">Browse All Designs →</a>
+    <a href="#" class="btn-outline" style="border-color:rgba(255,255,255,0.4);color:var(--champagne);">✦ Custom Design Request</a>
+    <a href="https://wa.me/919999999999" class="btn-gold" target="_blank">💬 WhatsApp Us Now</a>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-logo">Shaadi Patrika</span>
+      <p class="footer-desc">India's most trusted bespoke invitation studio. Crafting memories through beautiful cards for every celebration — from weddings to milestones.</p>
+      <div class="footer-newsletter">
+        <input class="footer-input" type="email" placeholder="Your email address">
+        <button class="footer-sub-btn">Subscribe</button>
+      </div>
+      <div class="footer-social">
+        <a href="#" class="social-link">📘</a>
+        <a href="#" class="social-link">📸</a>
+        <a href="#" class="social-link">▶️</a>
+        <a href="#" class="social-link">📌</a>
+        <a href="#" class="social-link">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Wedding Cards</h5>
+      <a href="#">Hindu Wedding Cards</a>
+      <a href="#">Muslim Wedding Cards</a>
+      <a href="#">Christian Wedding Cards</a>
+      <a href="#">Scroll Cards</a>
+      <a href="#">Acrylic Cards</a>
+      <a href="#">Metallic Cards</a>
+      <a href="#">Premium Cards</a>
+    </div>
+    <div class="footer-col">
+      <h5>Other Invitations</h5>
+      <a href="#">Baby Shower Cards</a>
+      <a href="#">Birthday Invitations</a>
+      <a href="#">House Warming Cards</a>
+      <a href="#">Ear Piercing Cards</a>
+      <a href="#">Puberty Cards</a>
+      <a href="#">Digital Invitations</a>
+      <a href="#">Custom Design</a>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <a href="#">About Us</a>
+      <a href="#">Our Collections</a>
+      <a href="#">Design Process</a>
+      <a href="#">Blog</a>
+      <a href="#">Showrooms</a>
+      <a href="#">Contact Us</a>
+      <a href="#">Bulk Orders</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Shaadi Patrika. All rights reserved. Made with ♥ in Tamil Nadu.</span>
+    <span>Privacy Policy · Terms of Service · Shipping Policy</span>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/919999999999" class="float-wa" target="_blank" title="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+
+<script>
+// Header scroll effect
+const header = document.getElementById('site-header');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Mobile nav
+const hamburger = document.getElementById('hamburgerBtn');
+const mobileNav = document.getElementById('mobileNav');
+const mobileClose = document.getElementById('mobileNavClose');
+hamburger.addEventListener('click', () => mobileNav.classList.add('open'));
+mobileClose.addEventListener('click', () => mobileNav.classList.remove('open'));
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Wishlist toggle
+document.querySelectorAll('.product-wishlist').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    btn.textContent = btn.textContent === '🤍' ? '❤️' : '🤍';
+  });
+});
+</script>
+</body>
+</html>
